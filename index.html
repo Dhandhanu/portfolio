@@ -1,776 +1,625 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Dhanush Portfolio Website</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhanush Raj R S — Frontend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0C10;
+    --bg-alt:#0E1117;
+    --card:#151922;
+    --card-border:#232833;
+    --text:#EDEAE2;
+    --text-dim:#8B93A3;
+    --text-faint:#565D6B;
+    --accent:#5EEAD4;
+    --accent-2:#34D399;
+    --amber:#F5B971;
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Archivo', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
 
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
 
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  ::selection{background:var(--accent);color:#0A0C10;}
 
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
+  a{color:inherit;text-decoration:none;}
 
-  <!-- =======================================================
-  * Template Name: iPortfolio
-  * Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
-  * Updated: Jun 29 2024 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+  /* ---------- background texture ---------- */
+  .grid-bg{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(to right, rgba(94,234,212,0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(94,234,212,0.035) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(10,12,16,0.75);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--card-border);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;max-width:1180px;margin:0 auto;
+  }
+  .logo{font-family:var(--mono);font-weight:600;font-size:15px;letter-spacing:0.02em;}
+  .logo span{color:var(--accent);}
+  .nav-links{display:flex;gap:36px;font-family:var(--mono);font-size:13px;color:var(--text-dim);}
+  .nav-links a{transition:color .2s;position:relative;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-links a::before{content:'./';color:var(--accent);opacity:0;transition:opacity .2s;}
+  .nav-links a:hover::before{opacity:1;}
+  .nav-status{
+    display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--text-dim);
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 8px var(--accent-2);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+
+  .mobile-toggle{
+    display:none;flex-direction:column;justify-content:center;gap:5px;
+    width:38px;height:38px;background:none;border:1px solid var(--card-border);border-radius:6px;
+    cursor:pointer;padding:0;align-items:center;
+  }
+  .mobile-toggle span{width:16px;height:2px;background:var(--text);transition:transform .25s, opacity .25s;}
+  .mobile-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .mobile-toggle.open span:nth-child(2){opacity:0;}
+  .mobile-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  .mobile-menu{
+    display:none;
+    position:fixed;inset:0;top:0;z-index:99;
+    background:rgba(10,12,16,0.98);
+    backdrop-filter:blur(10px);
+    flex-direction:column;align-items:center;justify-content:center;gap:32px;
+    opacity:0;visibility:hidden;transition:opacity .3s ease;
+  }
+  .mobile-menu.open{opacity:1;visibility:visible;}
+  .mobile-menu a{font-family:var(--display);font-weight:700;font-size:28px;color:var(--text);}
+  .mobile-menu a:hover{color:var(--accent);}
+  .mobile-menu .nav-status{margin-top:12px;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;z-index:1;
+    padding:clamp(140px, 18vw, 180px) 0 clamp(56px, 8vw, 88px);
+  }
+  .hero::before{
+    content:'';position:absolute;top:10%;left:50%;translate:-50% 0;
+    width:900px;height:420px;max-width:90vw;
+    background:radial-gradient(ellipse at center, rgba(94,234,212,0.10), transparent 70%);
+    pointer-events:none;z-index:-1;
+  }
+  .hero-top{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    font-family:var(--mono);font-size:12px;color:var(--text-faint);
+    letter-spacing:0.08em;text-transform:uppercase;
+    margin-bottom:36px;flex-wrap:wrap;gap:12px;
+  }
+  .hero-top .avail{color:var(--accent-2);}
+
+  .terminal-line{
+    font-family:var(--mono);font-size:15px;color:var(--text-dim);margin-bottom:20px;
+    min-height:22px;
+  }
+  .terminal-line .prompt{color:var(--accent);}
+  .terminal-line .cursor{display:inline-block;width:8px;height:16px;background:var(--accent);margin-left:2px;vertical-align:-2px;animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  .headline{
+    font-family:var(--display);
+    font-weight:900;
+    font-size:clamp(56px, 12vw, 148px);
+    line-height:0.86;
+    letter-spacing:-0.02em;
+    color:var(--text);
+    text-transform:uppercase;
+  }
+  .headline .accent-word{
+    color:transparent;
+    -webkit-text-stroke:2px var(--accent);
+  }
+
+  .hero-sub{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-top:34px;gap:24px;flex-wrap:wrap;
+    border-top:1px solid var(--card-border);
+    padding-top:28px;
+  }
+  .hero-tagline{
+    max-width:480px;font-size:17px;color:var(--text-dim);
+  }
+  .hero-tagline b{color:var(--text);font-weight:600;}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono);font-size:13px;font-weight:600;
+    padding:13px 22px;border-radius:6px;border:1px solid var(--card-border);
+    display:inline-flex;align-items:center;gap:8px;transition:all .2s;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--accent);color:#0A0C10;border-color:var(--accent);}
+  .btn-primary:hover{background:var(--accent-2);transform:translateY(-2px);}
+  .btn-ghost{color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* ---------- stats strip ---------- */
+  .stats{
+    position:relative;z-index:1;
+    border-top:1px solid var(--card-border);
+    border-bottom:1px solid var(--card-border);
+    background:var(--bg-alt);
+  }
+  .stats-inner{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    max-width:1180px;margin:0 auto;
+  }
+  .stat{
+    padding:32px 32px;border-right:1px solid var(--card-border);
+  }
+  .stat:last-child{border-right:none;}
+  .stat-num{font-family:var(--display);font-weight:800;font-size:34px;color:var(--accent);}
+  .stat-label{font-family:var(--mono);font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.06em;margin-top:4px;}
+
+  /* ---------- section shared ---------- */
+  section{position:relative;z-index:1;padding:clamp(64px, 9vw, 116px) 0;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:clamp(36px, 5vw, 60px);flex-wrap:wrap;gap:16px;
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;color:var(--accent);
+    text-transform:uppercase;letter-spacing:0.12em;margin-bottom:10px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--accent);}
+  .section-title{
+    font-family:var(--display);font-weight:800;font-size:clamp(32px,4vw,48px);
+    letter-spacing:-0.01em;
+  }
+  .section-note{font-family:var(--mono);font-size:12px;color:var(--text-faint);max-width:260px;text-align:right;}
+
+  /* ---------- projects ---------- */
+  .projects-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+    background:var(--card-border);border:1px solid var(--card-border);
+  }
+  .project-card{
+    background:var(--bg);padding:40px;transition:background .25s, transform .25s;
+    position:relative;overflow:hidden;
+  }
+  .project-card:hover{background:var(--card);transform:translateY(-2px);}
+  .project-card::after{
+    content:'';position:absolute;top:0;left:0;width:0;height:2px;background:var(--accent);transition:width .3s;
+  }
+  .project-card:hover::after{width:100%;}
+  .p-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;}
+  .p-index{font-family:var(--mono);font-size:12px;color:var(--text-faint);}
+  .p-link{font-family:var(--mono);font-size:12px;color:var(--text-dim);border:1px solid var(--card-border);border-radius:4px;padding:5px 10px;transition:all .2s;}
+  .p-link:hover{color:var(--accent);border-color:var(--accent);}
+  .p-title{font-family:var(--display);font-weight:700;font-size:26px;margin-bottom:10px;}
+  .p-desc{color:var(--text-dim);font-size:14.5px;margin-bottom:22px;max-width:420px;}
+  .p-tags{display:flex;gap:8px;flex-wrap:wrap;}
+  .tag{font-family:var(--mono);font-size:11px;color:var(--accent-2);background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.25);padding:4px 9px;border-radius:20px;}
+
+  /* ---------- stack / skills ---------- */
+  .stack-grid{
+    display:grid;grid-template-columns:repeat(4, 1fr);gap:14px;
+  }
+  .stack-item{
+    background:var(--card);border:1px solid var(--card-border);border-radius:8px;
+    padding:22px 20px;transition:border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .stack-item:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 12px 24px -12px rgba(94,234,212,0.25);}
+  .stack-cat{font-family:var(--mono);font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;}
+  .stack-list{font-size:14px;color:var(--text-dim);line-height:2;}
+
+  /* ---------- experience timeline ---------- */
+  .timeline{border-left:1px solid var(--card-border);margin-left:8px;}
+  .t-item{position:relative;padding:0 0 48px 34px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{
+    content:'';position:absolute;left:-5px;top:4px;width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--accent);
+  }
+  .t-meta{font-family:var(--mono);font-size:12px;color:var(--text-faint);margin-bottom:6px;}
+  .t-role{font-family:var(--display);font-weight:700;font-size:20px;margin-bottom:6px;}
+  .t-role span{color:var(--text-dim);font-weight:500;font-size:15px;font-family:var(--body);}
+  .t-desc{color:var(--text-dim);font-size:14.5px;max-width:520px;}
+
+  /* ---------- testimonial ---------- */
+  .quote-block{
+    background:var(--card);border:1px solid var(--card-border);border-radius:10px;
+    padding:44px;display:flex;gap:28px;align-items:flex-start;
+  }
+  .quote-mark{font-family:var(--display);font-size:56px;color:var(--accent);line-height:0.5;}
+  .quote-text{font-size:18px;color:var(--text);max-width:640px;}
+  .quote-who{font-family:var(--mono);font-size:12px;color:var(--text-faint);margin-top:16px;}
+
+  /* ---------- contact ---------- */
+  .contact-section{border-top:1px solid var(--card-border);}
+  .contact-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:start;}
+  .contact-title{
+    font-family:var(--display);font-weight:900;font-size:clamp(38px,5.5vw,64px);
+    line-height:1.02;letter-spacing:-0.02em;
+  }
+  .contact-title .accent-word{color:var(--accent);}
+  .contact-desc{color:var(--text-dim);margin-top:20px;max-width:420px;font-size:15.5px;}
+  .contact-list{font-family:var(--mono);font-size:14px;}
+  .contact-list li{list-style:none;border-bottom:1px solid var(--card-border);padding:19px 4px;display:flex;justify-content:space-between;align-items:center;transition:padding-left .2s;}
+  .contact-list li:hover{padding-left:6px;}
+  .contact-list li:first-child{padding-top:0;}
+  .contact-list .k{color:var(--text-faint);}
+  .contact-list .v{color:var(--text);}
+  .contact-list li:hover .v{color:var(--accent);}
+
+  footer{
+    border-top:1px solid var(--card-border);padding:28px 0;
+    font-family:var(--mono);font-size:12px;color:var(--text-faint);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+
+  /* ---------- reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    .cursor{animation:none;}
+    .dot{animation:none;}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1024px){
+    .wrap{padding:0 28px;}
+    section{padding:88px 0;}
+    .hero{padding:150px 0 64px;}
+    .section-head{margin-bottom:44px;}
+    .stack-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+    .projects-grid{grid-template-columns:1fr;}
+    .p-title{font-size:23px;}
+  }
+
+  @media (max-width:860px){
+    .nav-links, header .nav-status{display:none;}
+    .mobile-toggle{display:flex;}
+    .mobile-menu{display:flex;}
+    .stats-inner{grid-template-columns:repeat(2,1fr);}
+    .stat{padding:24px 20px;border-right:1px solid var(--card-border);}
+    .stat:nth-child(2n){border-right:none;}
+    .stat{border-bottom:1px solid var(--card-border);}
+    .stat:nth-last-child(-n+2){border-bottom:none;}
+    .contact-grid{grid-template-columns:1fr;gap:48px;}
+    .quote-block{flex-direction:column;padding:28px;gap:16px;}
+    .section-head{flex-direction:column;align-items:flex-start;}
+    .section-note{text-align:left;max-width:100%;}
+    .hero-sub{flex-direction:column;align-items:flex-start;gap:24px;}
+    .hero-cta{width:100%;}
+    .btn{flex:1;justify-content:center;}
+  }
+
+  @media (max-width:640px){
+    .wrap{padding:0 22px;}
+    nav{padding:16px 22px;}
+    .hero{padding:132px 0 56px;}
+    section{padding:68px 0;}
+    .section-head{margin-bottom:36px;}
+    .headline{font-size:clamp(48px, 16vw, 90px);}
+    .hero-top{font-size:11px;gap:8px;}
+    .stats-inner{grid-template-columns:1fr 1fr;}
+    .stat{padding:20px 18px;}
+    .stat-num{font-size:28px;}
+    .stack-grid{grid-template-columns:1fr;gap:10px;}
+    .project-card{padding:26px 24px;}
+    .p-desc{max-width:100%;}
+    .contact-title{font-size:clamp(34px,10vw,48px);}
+    .quote-text{font-size:16px;}
+    footer{flex-direction:column;text-align:center;gap:6px;}
+  }
+
+  @media (max-width:400px){
+    .wrap{padding:0 18px;}
+    .hero-cta{flex-direction:column;}
+    .btn{width:100%;}
+  }
+</style>
 </head>
+<body>
 
-<body class="index-page">
+<div class="grid-bg"></div>
 
-  <header id="header" class="header dark-background d-flex flex-column">
-    <i class="header-toggle d-xl-none bi bi-list"></i>
+<header>
+  <nav>
+    <div class="logo">dhanush<span>.dev</span></div>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-status"><span class="dot"></span> open to work</div>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
 
-    <div class="profile-img">
-      <img src="assets/img/me.jpg" alt="" class="img-fluid rounded-circle">
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#work">Work</a>
+  <a href="#stack">Stack</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+  <div class="nav-status"><span class="dot"></span> open to work</div>
+</div>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-top reveal">
+      <span>Frontend Developer / Est. 2023</span>
+      <span class="avail">● Available for freelance &amp; full-time</span>
     </div>
 
-    <a href="index.html" class="logo d-flex align-items-center justify-content-center">
-      <!-- Uncomment the line below if you also wish to use an image logo -->
-      <!-- <img src="assets/img/logo.png" alt=""> -->
-      <h1 class="sitename">Dhanush Raj</h1>
-    </a>
+    <div class="terminal-line reveal">
+      <span class="prompt">dhanush@dev</span>:~$ <span id="typed"></span><span class="cursor"></span>
+    </div>
 
-    <!-- <div class="social-links text-center"> -->
-      <!-- <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a> -->
-      <!-- <a href="#" class="facebook"><i class="bi bi-facebook"></i></a> -->
-      <!-- <a href="#" class="instagram"><i class="bi bi-instagram"></i></a> -->
-      <!-- <a href="#" class="google-plus"><i class="bi bi-skype"></i></a> -->
-      <!-- <a href="www.linkedin.com/in/dhanush-raj-462b95269" class="linkedin"><i class="bi bi-linkedin"></i></a>
-    </div> -->
+    <h1 class="headline reveal">
+      DHANUSH<br><span class="accent-word">RAJ</span>
+    </h1>
 
-    <nav id="navmenu" class="navmenu">
-      <ul>
-        <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i>Home</a></li>
-        <li><a href="#about"><i class="bi bi-person navicon"></i> About</a></li>
-        <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i> Resume</a></li>
-        <li><a href="#portfolio"><i class="bi bi-images navicon"></i> Portfolio</a></li>
-        <!-- <li><a href="#services"><i class="bi bi-hdd-stack navicon"></i> Services</a></li> -->
-        <!-- <li class="dropdown"><a href="#"><i class="bi bi-menu-button navicon"></i> <span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-          <ul>
-            <li><a href="#">Dropdown 1</a></li>
-            <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-              <ul>
-                <li><a href="#">Deep Dropdown 1</a></li>
-                <li><a href="#">Deep Dropdown 2</a></li>
-                <li><a href="#">Deep Dropdown 3</a></li>
-                <li><a href="#">Deep Dropdown 4</a></li>
-                <li><a href="#">Deep Dropdown 5</a></li>
-              </ul>
-            </li>
-            <li><a href="#">Dropdown 2</a></li>
-            <li><a href="#">Dropdown 3</a></li>
-            <li><a href="#">Dropdown 4</a></li>
-          </ul>
-        </li> -->
-        <li><a href="#contact"><i class="bi bi-envelope navicon"></i> Contact</a></li>
+    <div class="hero-sub reveal">
+      <p class="hero-tagline">I build <b>responsive, user-friendly web apps</b> with React and TypeScript — clean, maintainable code and a sharp eye for UI/UX, now branching into Node.js on the backend.</p>
+      <div class="hero-cta">
+        <a href="#work" class="btn btn-primary">View projects →</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stats-inner wrap" style="padding-left:0;padding-right:0;">
+      <div class="stat reveal"><div class="stat-num">2+</div><div class="stat-label">Years shipping</div></div>
+      <div class="stat reveal"><div class="stat-num">7+</div><div class="stat-label">Projects delivered</div></div>
+      <div class="stat reveal"><div class="stat-num">3</div><div class="stat-label">Companies worked with</div></div>
+      <div class="stat reveal"><div class="stat-num">5</div><div class="stat-label">Stacks: React, RN, Node, TS, Laravel</div></div>
+    </div>
+  </div>
+
+  <section id="work" class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Selected work</div>
+        <h2 class="section-title">Things I've shipped</h2>
+      </div>
+      <p class="section-note">Each one taken from spec to production, including deploy pipeline.</p>
+    </div>
+
+    <div class="projects-grid reveal">
+      <div class="project-card">
+        <div class="p-top"><span class="p-index">01 / Government</span><a href="https://duk.ac.in/cdtc" target="_blank" rel="noopener" class="p-link">Live ↗</a></div>
+        <div class="p-title">Digital University of Kerala — CDTC</div>
+        <p class="p-desc">Official website for the Center for Digital Transformation in Culture, built for the Kerala Government. Owned frontend end-to-end with a focus on responsive, dynamic UI and accessibility.</p>
+        <div class="p-tags"><span class="tag">React.js</span><span class="tag">JavaScript</span></div>
+      </div>
+      <div class="project-card">
+        <div class="p-top"><span class="p-index">02 / Business Platform</span><a href="https://www.dialectb2b.com" target="_blank" rel="noopener" class="p-link">Live ↗</a></div>
+        <div class="p-title">Business Management Platform</div>
+        <p class="p-desc">Web app for managing business operations and worker coordination. Built backend features in Laravel and collaborated on frontend integration.</p>
+        <div class="p-tags"><span class="tag">PHP</span><span class="tag">Laravel</span></div>
+      </div>
+      <div class="project-card">
+        <div class="p-top"><span class="p-index">03 / Mobile</span><span class="p-link">In Production</span></div>
+        <div class="p-title">Pannikaran App</div>
+        <p class="p-desc">Mobile application connecting service providers with users. Focused on building interactive, efficient UI components for a smooth cross-platform experience.</p>
+        <div class="p-tags"><span class="tag">React Native</span></div>
+      </div>
+      <div class="project-card">
+        <div class="p-top"><span class="p-index">04 / Healthcare</span><span class="p-link">Internal</span></div>
+        <div class="p-title">Hospital Website</div>
+        <p class="p-desc">Modern, responsive hospital website built with a clean UI, aimed at improving accessibility and patient interaction.</p>
+        <div class="p-tags"><span class="tag">React.js</span></div>
+      </div>
+      <div class="project-card">
+        <div class="p-top"><span class="p-index">05 / Travel</span><a href="https://tripifyme.com/" target="_blank" rel="noopener" class="p-link">Live ↗</a></div>
+        <div class="p-title">TripifyMe</div>
+        <p class="p-desc">Live travel &amp; tour booking platform covering flights, hotels, holiday packages, and group/corporate tours, with a fast, mobile-friendly React frontend.</p>
+        <div class="p-tags"><span class="tag">React.js</span><span class="tag">JavaScript</span></div>
+      </div>
+      <div class="project-card">
+        <div class="p-top"><span class="p-index">06 / Manufacturing</span><a href="https://www.vr3concrete.com/" target="_blank" rel="noopener" class="p-link">Live ↗</a></div>
+        <div class="p-title">VR3 ReadyMix Concrete</div>
+        <p class="p-desc">Corporate website for a ready-mix concrete manufacturer, built to present products and services clearly with a clean, responsive layout.</p>
+        <div class="p-tags"><span class="tag">React.js</span><span class="tag">JavaScript</span></div>
+      </div>
+    </div>
+
+    <p class="section-note" style="text-align:left;margin-top:24px;max-width:100%;">Also built a private birthday event management platform (React.js) — internal tool, not publicly linked.</p>
+  </section>
+
+  <section id="stack" class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Toolbox</div>
+        <h2 class="section-title">What I build with</h2>
+      </div>
+      <p class="section-note">Tools I reach for by default — not an exhaustive list.</p>
+    </div>
+    <div class="stack-grid reveal">
+      <div class="stack-item">
+        <div class="stack-cat">Frontend</div>
+        <div class="stack-list">React.js<br>TypeScript<br>JavaScript<br>HTML<br>CSS</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-cat">Mobile</div>
+        <div class="stack-list">React Native<br>Cross-platform UI</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-cat">Backend</div>
+        <div class="stack-list">Node.js<br>PHP<br>Laravel</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-cat">Practices</div>
+        <div class="stack-list">Performance optimization<br>Accessibility<br>Responsive design</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">git log --experience</div>
+        <h2 class="section-title">Where I've worked</h2>
+      </div>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="t-item">
+        <div class="t-meta">Feb 2025 — Present</div>
+        <div class="t-role">Software Developer <span>@ Subhosting Innovations</span></div>
+        <p class="t-desc">Building and maintaining responsive web applications in React.js and TypeScript, focused on clean UI, performance, and reliable delivery — expanding into Node.js for backend work.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-meta">2023 — 2025</div>
+        <div class="t-role">Software Developer <span>@ OctaScaler Innovations</span></div>
+        <p class="t-desc">Built interactive web apps in React.js and cross-platform features in React Native. Contributed to a Laravel/PHP business management platform and coordinated with Emaar and other stakeholders on final inspection and approval.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-meta">2023</div>
+        <div class="t-role">Front-End Developer <span>@ Tecque Academy</span></div>
+        <p class="t-desc">Worked in a team of front-end developers building modern, responsive websites in React.js, including a hospital website with a focus on clean UI and accessibility.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Background</div>
+        <h2 class="section-title">Education &amp; certifications</h2>
+      </div>
+    </div>
+    <div class="stack-grid reveal" style="grid-template-columns:repeat(3,1fr);">
+      <div class="stack-item">
+        <div class="stack-cat">Education</div>
+        <div class="stack-list">BSc. Computer Science<br>Emmanuel College, University of Kerala<br>2020 – 2023</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-cat">Certification</div>
+        <div class="stack-list">Diploma in ReactJS</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-cat">Certification</div>
+        <div class="stack-list">ReactJS Masterclass<br>(Udemy)</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap contact-section">
+    <div class="contact-grid reveal">
+      <div>
+        <h2 class="contact-title">Let's build<br>something <span class="accent-word">solid</span>.</h2>
+        <p class="contact-desc">Have a project that needs a frontend developer who cares about clean UI and clean code? I'm currently open to new freelance work and full-time roles.</p>
+        <div class="hero-cta" style="margin-top:28px;">
+          <a href="mailto:dhanushraj2406@gmail.com" class="btn btn-primary">Say hello →</a>
+          <a href="tel:+918111955962" class="btn btn-ghost">Call me</a>
+        </div>
+      </div>
+      <ul class="contact-list">
+        <li><span class="k">Email</span><span class="v">dhanushraj2406@gmail.com</span></li>
+        <li><span class="k">Phone</span><span class="v">+91 81119 55962</span></li>
+        <li><span class="k">Location</span><span class="v">Neyyattinkara, Trivandrum, Kerala</span></li>
+        <li><span class="k">Languages</span><span class="v">English, Malayalam, Hindi</span></li>
       </ul>
-    </nav>
-
-  </header>
-
-  <main class="main">
-
-    <!-- Hero Section -->
-    <section id="hero" class="hero section dark-background">
-
-      <img src="assets/img/me.jpg" alt="" data-aos="fade-in" class="">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <h2>Dhanush Raj</h2>
-        <p>I'm <span class="typed" data-typed-items=" Developer">Developer</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span></p>
-      </div>
-
-    </section><!-- /Hero Section -->
-
-    <!-- About Section -->
-    <section id="about" class="about section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>About</h2>
-        <p>Enthusiastic and detail-oriented Frontend Developer with 2+ years of hands-on experience specializing in React.js. 
-Skilled in building responsive, user-friendly web applications with clean and maintainable code. Passionate about 
-crafting seamless UI/UX experiences and continuously improving through learning and collaboration. Strong 
-understanding of modern frontend development practices and a keen eye for design and performance optimization.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4 justify-content-center">
-          <div class="col-lg-4">
-            <img src="assets/img/me.jpg" class="img-fluid" alt="">
-          </div>
-          <div class="col-lg-8 content">
-            <h2> Web Developer.</h2>
-            
-            <div class="row">
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Birthday:</strong> <span>24 June 2002</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Website:</strong> <span>www.example.com</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>8111955962</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>Thiruvanthapuram, Kerala</span></li>
-                </ul>
-              </div>
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Age:</strong> <span>23</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>Bachelors</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>dhanushraj2406@gmail.com</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Freelance:</strong> <span>Available</span></li>
-                </ul>
-              </div>
-            </div>
-            <!-- <p class="py-3">
-              Officiis eligendi itaque labore et dolorum mollitia officiis optio vero. Quisquam sunt adipisci omnis et ut. Nulla accusantium dolor incidunt officia tempore. Et eius omnis.
-              Cupiditate ut dicta maxime officiis quidem quia. Sed et consectetur qui quia repellendus itaque neque.
-            </p> -->
-          </div>
-        </div>
-
-      </div>
-
-    </section><!-- /About Section -->
-
-    <!-- Stats Section -->
-    <!-- <section id="stats" class="stats section">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-3 col-md-6">
-            <div class="stats-item">
-              <i class="bi bi-emoji-smile"></i>
-              <span data-purecounter-start="0" data-purecounter-end="232" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Happy Clients</strong> <span>consequuntur quae</span></p>
-            </div>
-          </div>End Stats Item -->
-
-          <!-- <div class="col-lg-3 col-md-6">
-            <div class="stats-item">
-              <i class="bi bi-journal-richtext"></i>
-              <span data-purecounter-start="0" data-purecounter-end="521" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Projects</strong> <span>adipisci atque cum quia aut</span></p>
-            </div>
-          </div>End Stats Item -->
-
-          <!-- <div class="col-lg-3 col-md-6">
-            <div class="stats-item">
-              <i class="bi bi-headset"></i>
-              <span data-purecounter-start="0" data-purecounter-end="1453" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Hours Of Support</strong> <span>aut commodi quaerat</span></p>
-            </div>
-          </div>End Stats Item -->
-
-          <!-- <div class="col-lg-3 col-md-6">
-            <div class="stats-item">
-              <i class="bi bi-people"></i>
-              <span data-purecounter-start="0" data-purecounter-end="32" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Hard Workers</strong> <span>rerum asperiores dolor</span></p>
-            </div>
-          </div>End Stats Item -->
-
-        <!-- </div>
-
-      </div>
-
-    </section> -->
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills section light-background">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Skills</h2>
-        <!-- <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p> -->
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row skills-content skills-animation">
-
-          <div class="col-lg-6">
-
-            <div class="progress">
-              <span class="skill"><span>HTML</span> <i class="val">100%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>CSS</span> <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>JavaScript</span> <i class="val">75%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-          </div>
-
-          <div class="col-lg-6">
-
-            <div class="progress">
-              <span class="skill"><span>React</span> <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>TypeScript</span> <i class="val">70%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>Nodejs</span> <i class="val">55%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section><!-- /Skills Section -->
-
-    <!-- Resume Section -->
-    <section id="resume" class="resume section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Resume</h2>
-        <p>Results-driven professional with experience in designing and delivering high-quality, user-focused solutions. Skilled in collaborating with teams, meeting deadlines, and translating ideas into polished outcomes across digital and print platforms.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="row">
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Sumary</h3>
-
-            <div class="resume-item pb-0">
-              <h4>Dhanush Raj R S</h4>
-              <p><em>Frontend Developer with 2+ years of experience specializing in React.js and modern web technologies. Experienced in building responsive, user-centered web and mobile applications with a strong focus on UI/UX, performance, and accessibility.</em></p>
-              <!-- <ul>
-                <li>Portland par 127,Orlando, FL</li>
-                <li>(123) 456-7891</li>
-                <li>alice.barkley@example.com</li>
-              </ul> -->
-            </div><!-- Edn Resume Item -->
-
-            <h3 class="resume-title">Education</h3>
-            <div class="resume-item">
-              <h4>Bachelor in Computer Science</h4>
-              <h5>2020 - 2023</h5>
-              <p><em>University Of Kerala</em></p>
-              <!-- <p>Qui deserunt veniam. Et sed aliquam labore tempore sed quisquam iusto autem sit. Ea vero voluptatum qui ut dignissimos deleniti nerada porti sand markend</p> -->
-            </div><!-- Edn Resume Item -->
-
-            <div class="resume-item">
-              <h4>Higher Secondary Education</h4>
-              <h5>2018 - 2020</h5>
-              <p><em>Kerala State Board</em></p>
-              <!-- <p>Quia nobis sequi est occaecati aut. Repudiandae et iusto quae reiciendis et quis Eius vel ratione eius unde vitae rerum voluptates asperiores voluptatem Earum molestiae consequatur neque etlon sader mart dila</p> -->
-            </div><!-- Edn Resume Item -->
-            <div class="resume-item">
-              <h4>Secondary Education</h4>
-              <h5>2017 - 2018</h5>
-              <p><em>ICSE Board</em></p>
-              <!-- <p>Quia nobis sequi est occaecati aut. Repudiandae et iusto quae reiciendis et quis Eius vel ratione eius unde vitae rerum voluptates asperiores voluptatem Earum molestiae consequatur neque etlon sader mart dila</p> -->
-            </div><!-- Edn Resume Item -->
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-            <h3 class="resume-title">Professional Experience</h3>
-            <div class="resume-item">
-              <h4> Jr Software Developer</h4>
-              <h5>2023 - Present</h5>
-              <p><em>Octascaler Innovations, Trivandrum</em></p>
-              <ul>
-                <li>Developed interactive and user-friendly websites and web Applications</li>
-                <li>Worked as a Front-End Developer for creating Website using React.js to 
-enhance UI/UX </li>
-                <li>Contributed to the development of web applications using React Native, ensuring 
-seamless cross-platform performance.</li>
-                <li>Collaborated in the development of a business management platform using PHP 
-and Laravel, optimizing backend functionalities.</li>
-<li>Improved website performance, accessibility, and responsiveness through best 
-coding practices.</li>
-<li>Conducted coordination with Emaar and other authorities for final inspection and 
-approval.</li>
-<li>Worked closely with designers, backend developers, and stakeholders to deliver 
-high-quality products.</li>
-              </ul>
-            </div><!-- Edn Resume Item -->
-
-            <div class="resume-item">
-              <h4>Front-End Developer</h4>
-              <h5>2022 - 2023</h5>
-              <p><em>Tecque Academy, Trivandrum</em></p>
-              <ul>
-                <li>Worked in a team of Front-End Developers to build modern, responsive websites 
-using React.js.</li>
-                <li>Contributed to the development of a hospital website, ensuring a clean UI and 
-smooth user experience</li>
-                <li>Implemented best practices for performance optimization, accessibility, and 
-responsiveness</li>
-              </ul>
-            </div><!-- Edn Resume Item -->
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section><!-- /Resume Section -->
-
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="portfolio section light-background">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Portfolio</h2>
-        <!-- <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p> -->
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
-
-          <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
-            <li data-filter="*" class="filter-active">All</li>
-            <!-- <li data-filter=".filter-app">All</li> -->
-            <!-- <li data-filter=".filter-product">Product</li>
-            <li data-filter=".filter-branding">Branding</li>
-            <li data-filter=".filter-books">Books</li> -->
-          </ul><!-- End Portfolio Filters -->
-
-          <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/keralauniversity.png" class="img-fluid" alt="">
-                <!-- <div class="portfolio-info">
-                  <h4>App 1</h4>
-                  <p>Lorem ipsum, dolor sit amet consectetur</p>
-                  <a href="assets/img/portfolio/keralauniversity.png" title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div> -->
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/one.png" class="img-fluid" alt="">
-                <!-- <div class="portfolio-info">
-                  <h4>Product 1</h4>
-                  <p>Lorem ipsum, dolor sit amet consectetur</p>
-                  <a href="assets/img/portfolio/product-1.jpg" title="Product 1" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div> -->
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/two.png" class="img-fluid" alt="">
-                <!-- <div class="portfolio-info">
-                  <h4>Branding 1</h4>
-                  <p>Lorem ipsum, dolor sit amet consectetur</p>
-                  <a href="assets/img/portfolio/branding-1.jpg" title="Branding 1" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div> -->
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/image.png" class="img-fluid" alt="">
-                <!-- <div class="portfolio-info">
-                  <h4>Books 1</h4>
-                  <p>Lorem ipsum, dolor sit amet consectetur</p>
-                  <a href="assets/img/portfolio/books-1.jpg" title="Branding 1" data-gallery="portfolio-gallery-book" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div> -->
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/image1.png" class="img-fluid" alt="">
-                <!-- <div class="portfolio-info">
-                  <h4>App 2</h4>
-                  <p>Lorem ipsum, dolor sit amet consectetur</p>
-                  <a href="assets/img/portfolio/app-2.jpg" title="App 2" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>-->
-              </div> 
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/image2.png" class="img-fluid" alt="">
-                <!-- <div class="portfolio-info">
-                  <h4>Product 2</h4>
-                  <p>Lorem ipsum, dolor sit amet consectetur</p>
-                  <a href="assets/img/portfolio/product-2.jpg" title="Product 2" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div> -->
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            
-            </div><!-- End Portfolio Item -->
-
-          </div><!-- End Portfolio Container -->
-
-        </div>
-
-      </div>
-
-    </section><!-- /Portfolio Section -->
-
-    <!-- Services Section -->
-    <!-- <section id="services" class="services section"> -->
-
-      <!-- Section Title -->
-      <!-- <div class="container section-title" data-aos="fade-up">
-        <h2>Services</h2>
-        <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p> -->
-      <!-- </div>End Section Title -->
-
-      <!-- <div class="container">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="100">
-            <div class="icon flex-shrink-0"><i class="bi bi-briefcase"></i></div>
-            <div>
-              <h4 class="title"><a href="service-details.html" class="stretched-link">Lorem Ipsum</a></h4>
-              <p class="description">Voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident</p>
-            </div>
-          </div> -->
-          <!-- End Service Item -->
-
-          <!-- <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="200">
-            <div class="icon flex-shrink-0"><i class="bi bi-card-checklist"></i></div>
-            <div>
-              <h4 class="title"><a href="service-details.html" class="stretched-link">Dolor Sitema</a></h4>
-              <p class="description">Minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat tarad limino ata</p>
-            </div> -->
-          <!-- </div>End Service Item -->
-
-          <!-- <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="300">
-            <div class="icon flex-shrink-0"><i class="bi bi-bar-chart"></i></div>
-            <div>
-              <h4 class="title"><a href="service-details.html" class="stretched-link">Sed ut perspiciatis</a></h4>
-              <p class="description">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur</p>
-            </div>
-          </div>End Service Item -->
-
-          <!-- <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="400">
-            <div class="icon flex-shrink-0"><i class="bi bi-binoculars"></i></div>
-            <div>
-              <h4 class="title"><a href="service-details.html" class="stretched-link">Magni Dolores</a></h4>
-              <p class="description">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum</p>
-            </div>
-          </div>End Service Item -->
-
-          <!-- <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="500">
-            <div class="icon flex-shrink-0"><i class="bi bi-brightness-high"></i></div>
-            <div>
-              <h4 class="title"><a href="service-details.html" class="stretched-link">Nemo Enim</a></h4>
-              <p class="description">At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque</p>
-            </div>
-          </div>End Service Item -->
-
-          <!-- <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="600">
-            <div class="icon flex-shrink-0"><i class="bi bi-calendar4-week"></i></div>
-            <div>
-              <h4 class="title"><a href="service-details.html" class="stretched-link">Eiusmod Tempor</a></h4>
-              <p class="description">Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi</p>
-            </div>
-          </div>End Service Item -->
-
-        <!-- </div>
-
-      </div>
-
-    </section>/Services Section -->
-
-    <!-- Testimonials Section -->
-    <!-- <section id="testimonials" class="testimonials section light-background">
-
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Testimonials</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
-      </div>
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="swiper init-swiper">
-          <script type="application/json" class="swiper-config">
-            {
-              "loop": true,
-              "speed": 600,
-              "autoplay": {
-                "delay": 5000
-              },
-              "slidesPerView": "auto",
-              "pagination": {
-                "el": ".swiper-pagination",
-                "type": "bullets",
-                "clickable": true
-              },
-              "breakpoints": {
-                "320": {
-                  "slidesPerView": 1,
-                  "spaceBetween": 40
-                },
-                "1200": {
-                  "slidesPerView": 3,
-                  "spaceBetween": 1
-                }
-              }
-            }
-          </script>
-          <div class="swiper-wrapper">
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                <h3>Saul Goodman</h3>
-                <h4>Ceo &amp; Founder</h4>
-              </div>
-            </div>End testimonial item -->
-<!-- 
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid malis quorum velit fore eram velit sunt aliqua noster fugiat irure amet legam anim culpa.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="">
-                <h3>Sara Wilsson</h3>
-                <h4>Designer</h4>
-              </div>
-            </div> -->
-<!-- 
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam duis minim tempor labore quem eram duis noster aute amet eram fore quis sint minim.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="">
-                <h3>Jena Karlis</h3>
-                <h4>Store Owner</h4>
-              </div>
-            </div>End testimonial item -->
-
-            <!-- <div class="swiper-slide">
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore labore illum veniam.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt="">
-                <h3>Matt Brandon</h3>
-                <h4>Freelancer</h4>
-              </div>
-            </div>End testimonial item -->
-
-            <!-- <div class="swiper-slide">
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Quis quorum aliqua sint quem legam fore sunt eram irure aliqua veniam tempor noster veniam sunt culpa nulla illum cillum fugiat legam esse veniam culpa fore nisi cillum quid.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img" alt="">
-                <h3>John Larson</h3>
-                <h4>Entrepreneur</h4>
-              </div>
-            </div>End testimonial item -->
-
-          </div>
-          <div class="swiper-pagination"></div>
-        </div>
-
-      </div>
-
-    </section><!-- /Testimonials Section -->
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Contact</h2>
-        
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-12">
-
-            <div class="info-wrap">
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
-                <i class="bi bi-geo-alt flex-shrink-0"></i>
-                <div>
-                  <h3>Address</h3>
-                  <p>Kumara Mandiram Neyyattinkara, Trivandrum Kerala</p>
-                </div>
-              </div><!-- End Info Item -->
-
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
-                <i class="bi bi-telephone flex-shrink-0"></i>
-                <div>
-                  <h3>Call Us</h3>
-                  <p>+91 811 195 5962</p>
-                </div>
-              </div><!-- End Info Item -->
-
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
-                <i class="bi bi-envelope flex-shrink-0"></i>
-                <div>
-                  <h3>Email Us</h3>
-                  <p>dhanushraj2406@gmail.com</p>
-                </div>
-              </div><!-- End Info Item -->
-
-              <!-- <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d48389.78314118045!2d-74.006138!3d40.710059!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a22a3bda30d%3A0xb89d1fe6bc499443!2sDowntown%20Conference%20Center!5e0!3m2!1sen!2sus!4v1676961268712!5m2!1sen!2sus" frameborder="0" style="border:0; width: 100%; height: 270px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe> -->
-            </div>
-          </div>
-
-          <!-- <div class="col-lg-7">
-            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-              <div class="row gy-4">
-
-                <div class="col-md-6">
-                  <label for="name-field" class="pb-2">Your Name</label>
-                  <input type="text" name="name" id="name-field" class="form-control" required="">
-                </div>
-
-                <div class="col-md-6">
-                  <label for="email-field" class="pb-2">Your Email</label>
-                  <input type="email" class="form-control" name="email" id="email-field" required="">
-                </div>
-
-                <div class="col-md-12">
-                  <label for="subject-field" class="pb-2">Subject</label>
-                  <input type="text" class="form-control" name="subject" id="subject-field" required="">
-                </div>
-
-                <div class="col-md-12">
-                  <label for="message-field" class="pb-2">Message</label>
-                  <textarea class="form-control" name="message" rows="10" id="message-field" required=""></textarea>
-                </div>
-
-                <div class="col-md-12 text-center">
-                  <div class="loading">Loading</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
-
-                  <button type="submit">Send Message</button>
-                </div>
-
-              </div>
-            </form>
-          </div>End Contact Form -->
-
-        </div>
-
-      </div>
-
-    </section><!-- /Contact Section -->
-
-  </main>
-
-  <footer id="footer" class="footer position-relative light-background">
-
-    <div class="container">
-      <div class="copyright text-center ">
-        <!-- <p>© <span>Copyright</span> <strong class="px-1 sitename">iPortfolio</strong> <span>All Rights Reserved</span></p> -->
-      </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you've purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-        <!-- Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> Distributed by <a href="https://themewagon.com">ThemeWagon</a> -->
-      </div>
     </div>
+  </section>
 
+  <footer class="wrap">
+    <span>© 2026 Dhanush Raj R S. Built with care.</span>
+    <span>dhanush.dev — v1.0.0</span>
   </footer>
+</main>
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+<script>
+  // mobile menu toggle
+  const toggleBtn = document.getElementById('mobileToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  toggleBtn.addEventListener('click', ()=>{
+    const isOpen = mobileMenu.classList.toggle('open');
+    toggleBtn.classList.toggle('open', isOpen);
+    toggleBtn.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a=>{
+    a.addEventListener('click', ()=>{
+      mobileMenu.classList.remove('open');
+      toggleBtn.classList.remove('open');
+      toggleBtn.setAttribute('aria-expanded', false);
+      document.body.style.overflow = '';
+    });
+  });
 
-  <!-- Preloader -->
-  <div id="preloader"></div>
+  // typed terminal line
+  const phrases = ["whoami", "→ frontend developer, based in Trivandrum, Kerala"];
+  const typedEl = document.getElementById('typed');
+  let phraseIndex = 0, charIndex = 0, deleting = false;
 
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  function typeLoop(){
+    const current = phrases[phraseIndex];
+    if(!deleting){
+      typedEl.textContent = current.slice(0, charIndex + 1);
+      charIndex++;
+      if(charIndex === current.length){
+        deleting = phraseIndex === 0 ? false : true;
+        if(phraseIndex === 0){
+          phraseIndex = 1; charIndex = 0;
+          setTimeout(typeLoop, 500);
+          return;
+        }
+        setTimeout(typeLoop, 2200);
+        return;
+      }
+    } else {
+      typedEl.textContent = current.slice(0, charIndex - 1);
+      charIndex--;
+      if(charIndex === 0){
+        deleting = false; phraseIndex = 0;
+      }
+    }
+    setTimeout(typeLoop, deleting ? 25 : 55);
+  }
+  typeLoop();
 
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+</script>
 
 </body>
-
 </html>
